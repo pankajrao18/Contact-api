@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <title>Edit Contact</title>
+  <link rel="stylesheet" href="css/bootstrap.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     body { font-family: Arial, sans-serif; background: #f0f2f5; }
@@ -50,7 +51,7 @@
 </head>
 <body>
   <div class="container">
-    <h1>✏️ Edit Contact</h1>
+    <h1>Edit Contact</h1>
     <form action="/contacts/update/<%= contact._id %>" method="POST" enctype="multipart/form-data">
 
       <img src="<%= contact.photo.url %>" alt="Current Photo" class="current-photo" />
@@ -67,5 +68,6 @@
     </form>
     <a href="/contacts" class="btn edit">← Back</a>
   </div>
+  <script src="js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
