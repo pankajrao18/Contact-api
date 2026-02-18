@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Contact</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f0f2f5; }
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { margin-bottom: 20px; color: #333; }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    input.error-input { border-color: #f44336; }
+    .error-msg { color: #f44336; font-size: 13px; margin-bottom: 6px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 4px;
+    }
+    .btn.edit { background: #2196F3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>➕ Add Contact</h1>
+    <form action="/contacts/add" method="POST" enctype="multipart/form-data">
+
+      <input
+        type="text" name="name" placeholder="Name"
+        value="<%= typeof oldData !== 'undefined' ? oldData.name || '' : '' %>"
+        class="<%= typeof errors !== 'undefined' && errors.find(e => e.path === 'name') ? 'error-input' : '' %>"
+      />
+      <% if (typeof errors !== 'undefined') { %>
+        <% const nameErr = errors.find(e => e.path === 'name') %>
+        <% if (nameErr) { %><p class="error-msg"><%= nameErr.msg %></p><% } %>
+      <% } %>
+
+      <input
+        type="email" name="email" placeholder="Email"
+        value="<%= typeof oldData !== 'undefined' ? oldData.email || '' : '' %>"
+        class="<%= typeof errors !== 'undefined' && errors.find(e => e.path === 'email') ? 'error-input' : '' %>"
+      />
+      <% if (typeof errors !== 'undefined') { %>
+        <% const emailErr = errors.find(e => e.path === 'email') %>
+        <% if (emailErr) { %><p class="error-msg"><%= emailErr.msg %></p><% } %>
+      <% } %>
+
+      <input
+        type="text" name="phone" placeholder="Phone"
+        value="<%= typeof oldData !== 'undefined' ? oldData.phone || '' : '' %>"
+        class="<%= typeof errors !== 'undefined' && errors.find(e => e.path === 'phone') ? 'error-input' : '' %>"
+      />
+      <% if (typeof errors !== 'undefined') { %>
+        <% const phoneErr = errors.find(e => e.path === 'phone') %>
+        <% if (phoneErr) { %><p class="error-msg"><%= phoneErr.msg %></p><% } %>
+      <% } %>
+
+      <label>Profile Photo:</label>
+      <input type="file" name="photo" accept="image/*" />
+
+      <button type="submit" class="btn">Save Contact</button>
+    </form>
+    <a href="/contacts" class="btn edit">← Back</a>
+  </div>
+</body>
+</html>

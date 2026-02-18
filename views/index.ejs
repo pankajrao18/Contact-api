@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Contact List</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f2f5;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    th,
+    td {
+      padding: 12px;
+      text-align: left;
+      border-bottom: 1px solid #ddd;
+    }
+
+    th {
+      background-color: #4CAF50;
+      color: white;
+    }
+
+    tr:hover {
+      background-color: #f5f5f5;
+    }
+
+    .contact-photo {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 4px;
+    }
+
+    .btn.edit {
+      background: #2196F3;
+    }
+
+    .btn.delete {
+      background: #f44336;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1>📋 Contact List</h1>
+    <a href="/contacts/add" class="btn">+ Add Contact</a>
+    <table>
+      <thead>
+        <tr>
+          <th>Photo</th>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% contacts.forEach(contact=> { %>
+          <tr>
+            <td>
+              <img src="<%= contact.photo.url %>" alt="photo" class="contact-photo" />
+            </td>
+            <td>
+              <%= contact.name %>
+            </td>
+            <td>
+              <%= contact.email %>
+            </td>
+            <td>
+              <%= contact.phone %>
+            </td>
+            <td>
+              <a href="/contacts/edit/<%= contact._id %>" class="btn edit">Edit</a>
+              <a href="/contacts/delete/<%= contact._id %>" class="btn delete"
+                onclick="return confirm('Do you want to Delete?')">Delete</a>
+            </td>
+          </tr>
+          <% }) %>
+      </tbody>
+    </table>
+  </div>
+</body>
+
+</html>

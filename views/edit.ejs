@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Edit Contact</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #f0f2f5; }
+    .container {
+      max-width: 500px;
+      margin: 40px auto;
+      background: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    h1 { margin-bottom: 20px; color: #333; }
+    .current-photo {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 10px;
+      display: block;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ddd;
+      border-radius: 5px;
+      font-size: 16px;
+    }
+    input.error-input { border-color: #f44336; }
+    .error-msg { color: #f44336; font-size: 13px; margin-bottom: 6px; }
+    .btn {
+      display: inline-block;
+      padding: 8px 16px;
+      background: #4CAF50;
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+      margin: 4px;
+    }
+    .btn.edit { background: #2196F3; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>✏️ Edit Contact</h1>
+    <form action="/contacts/update/<%= contact._id %>" method="POST" enctype="multipart/form-data">
+
+      <img src="<%= contact.photo.url %>" alt="Current Photo" class="current-photo" />
+      <small>Current Photo — Naya upload karo change karne ke liye</small>
+
+      <input type="text" name="name" value="<%= contact.name %>" required />
+      <input type="email" name="email" value="<%= contact.email %>" required />
+      <input type="text" name="phone" value="<%= contact.phone %>" required />
+
+      <label>New Photo (optional):</label>
+      <input type="file" name="photo" accept="image/*" />
+
+      <button type="submit" class="btn">Update Contact</button>
+    </form>
+    <a href="/contacts" class="btn edit">← Back</a>
+  </div>
+</body>
+</html>
